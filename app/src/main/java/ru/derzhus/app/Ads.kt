@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -33,7 +34,8 @@ import com.yandex.mobile.ads.interstitial.InterstitialAdLoader
  */
 
 object AdIds {
-    const val BANNER = "R-M-20561573-2"
+    const val BANNER_AWARDS = "R-M-20561573-2"
+    const val BANNER_PROFILE = "R-M-20561573-3"
     const val INTERSTITIAL = "R-M-20561573-1"
 }
 
@@ -155,21 +157,24 @@ class InterstitialController(private val activity: Activity) {
 
 /** Закреплённый баннер внизу экрана. Без интернета не рисуется; пока реклама не загружена, места не занимает. */
 @Composable
-fun AdBanner(modifier: Modifier = Modifier) {
+fun AdBanner(unitId: String, modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
     val online = remember { Net.isOnline(ctx) }
     if (!online) return
     val widthDp = LocalConfiguration.current.screenWidthDp
-    Box(modifier.fillMaxWidth().background(Bg)) {
-        AndroidView(
-            factory = { c ->
-                BannerAdView(c).apply {
-                    setAdSize(BannerAdSize.sticky(c, widthDp))
-                    loadAd(AdRequest.Builder(AdIds.BANNER).build())
-                }
-            },
-            onRelease = { it.destroy() },
-            modifier = Modifier.fillMaxWidth()
-        )
+    // key: при смене вкладки баннер создаётся заново со своим блоком
+    key(unitId) {
+        Box(modifier.fillMaxWidth().background(Bg)) {
+            AndroidView(
+                factory = { c ->
+                    BannerAdView(c).apply {
+                        setAdSize(BannerAdSize.sticky(c, widthDp))
+                        loadAd(AdRequest.Builder(unitId).build())
+                    }
+                },
+                onRelease = { it.destroy() },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }

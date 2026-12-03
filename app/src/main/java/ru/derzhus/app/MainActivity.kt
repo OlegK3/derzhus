@@ -185,7 +185,8 @@ fun AppRoot(vm: MainVm = viewModel()) {
                     }
                 }
                 // Баннер только на «Достижениях» и в «Профиле», над нижней навигацией
-                if (tab == MainTab.Awards || tab == MainTab.Profile) AdBanner()
+                if (tab == MainTab.Awards) AdBanner(AdIds.BANNER_AWARDS)
+                if (tab == MainTab.Profile) AdBanner(AdIds.BANNER_PROFILE)
                 Box(Modifier.background(Surface1).navigationBarsPadding()) {
                     BottomBar(tab) { go(it) }
                 }
