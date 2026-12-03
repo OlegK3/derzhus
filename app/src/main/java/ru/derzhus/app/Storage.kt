@@ -41,6 +41,7 @@ object Json {
                 .put("customPaceKop", s.customPaceKop)
                 .put("remindersOn", s.remindersOn)
                 .put("reminderHour", s.reminderHour)
+                .put("reminderMinute", s.reminderMinute)
                 .put("interests", JSONArray(s.interests.toList()))
                 .put("distraction", s.distraction)
                 .put("distractionAsked", s.distractionAsked)
@@ -126,7 +127,8 @@ object Json {
             paceMode = so.optString("paceMode", def.paceMode),
             customPaceKop = so.optLong("customPaceKop", 0L),
             remindersOn = so.optBoolean("remindersOn", true),
-            reminderHour = so.optInt("reminderHour", 9),
+            reminderHour = so.optInt("reminderHour", 9).coerceIn(0, 23),
+            reminderMinute = so.optInt("reminderMinute", 0).coerceIn(0, 59),
             interests = so.optJSONArray("interests")?.strs()?.toSet() ?: emptySet(),
             distraction = so.optString("distraction", ""),
             distractionAsked = so.optBoolean("distractionAsked", false)

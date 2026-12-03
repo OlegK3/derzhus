@@ -55,7 +55,7 @@ object Notifier {
 }
 
 object Scheduler {
-    /** Раз в сутки в выбранный час (по местному времени); выключается в настройках. */
+    /** Раз в сутки в выбранное время (по местному времени); выключается в настройках. */
     fun apply(ctx: Context, s: Settings) {
         val wm = WorkManager.getInstance(ctx)
         if (!s.remindersOn) {
@@ -65,7 +65,7 @@ object Scheduler {
         val now = System.currentTimeMillis()
         val next = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, s.reminderHour)
-            set(Calendar.MINUTE, 0)
+            set(Calendar.MINUTE, s.reminderMinute)
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
             if (timeInMillis <= now) add(Calendar.DAY_OF_MONTH, 1)

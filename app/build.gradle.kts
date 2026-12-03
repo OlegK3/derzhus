@@ -68,6 +68,13 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("io.coil-kt:coil-compose:2.7.0")
 
+    // Реклама Яндекса (баннер и межстраничная)
+    implementation("com.yandex.android:mobileads:8.7.0")
+    // RuStore: обновление и оценка приложения (версии согласованы через BOM)
+    implementation(platform("ru.rustore.sdk:bom:2026.10.01"))
+    implementation("ru.rustore.sdk:appupdate")
+    implementation("ru.rustore.sdk:review")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }

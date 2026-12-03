@@ -134,7 +134,7 @@ fun ProfileScreen(vm: MainVm, now: Long, onAddHabit: () -> Unit, onStats: () -> 
             SettingRow(
                 R.drawable.ic_bell,
                 "Напоминания",
-                if (data.settings.remindersOn) "Каждый день в ${data.settings.reminderHour}:00" else "Выключены"
+                if (data.settings.remindersOn) "Каждый день в ${formatReminderTime(data.settings.reminderHour, data.settings.reminderMinute)}" else "Выключены"
             ) { dialog = ProfileDialog.Remind }
             SettingRow(R.drawable.ic_chart, "Статистика", "Накопления по неделям, месяцам и годам") { onStats() }
             SettingRow(
@@ -188,12 +188,8 @@ fun ProfileScreen(vm: MainVm, now: Long, onAddHabit: () -> Unit, onStats: () -> 
             }
             if (data.settings.remindersOn) {
                 Text("Время", color = Muted, fontSize = 14.sp, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(7, 8, 9, 10, 12, 15, 18, 20, 21).forEach { h ->
-                        Pill("$h:00", data.settings.reminderHour == h, {
-                            vm.updateSettings { it.copy(reminderHour = h) }
-                        })
-                    }
+                ReminderTimeField(data.settings.reminderHour, data.settings.reminderMinute) { h, m ->
+                    vm.updateSettings { it.copy(reminderHour = h, reminderMinute = m) }
                 }
                 Text(
                     "Если уведомления не приходят, проверьте разрешение для приложения в настройках телефона.",

@@ -115,3 +115,33 @@ fun StartTimeField(start: Long, onChange: (Long) -> Unit) {
         )
     }
 }
+
+/** Время напоминания в виде «9:00». */
+fun formatReminderTime(hour: Int, minute: Int): String = String.format(ruLocale, "%d:%02d", hour, minute)
+
+/** Время ежедневного напоминания: по умолчанию 9:00, своё время выбирается в системном диалоге. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ReminderTimeField(hour: Int, minute: Int, onChange: (Int, Int) -> Unit) {
+    var show by remember { mutableStateOf(false) }
+
+    OutlinedButton(onClick = { show = true }, modifier = Modifier.fillMaxWidth()) {
+        Text(formatReminderTime(hour, minute) + "  ·  изменить")
+    }
+
+    if (show) {
+        val state = rememberTimePickerState(initialHour = hour, initialMinute = minute, is24Hour = true)
+        AlertDialog(
+            onDismissRequest = { show = false },
+            title = { Text("Время напоминания") },
+            text = { TimePicker(state = state) },
+            confirmButton = {
+                TextButton(onClick = {
+                    onChange(state.hour, state.minute)
+                    show = false
+                }) { Text("Готово") }
+            },
+            dismissButton = { TextButton(onClick = { show = false }) { Text("Отмена") } }
+        )
+    }
+}

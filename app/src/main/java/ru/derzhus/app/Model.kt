@@ -66,6 +66,7 @@ data class Settings(
     val customPaceKop: Long = 0L,
     val remindersOn: Boolean = true,
     val reminderHour: Int = 9,
+    val reminderMinute: Int = 0,
     val interests: Set<String> = emptySet(),
     val distraction: String = "",            // личный способ отвлечься (только на устройстве)
     val distractionAsked: Boolean = false     // шаг «Что поможет отвлечься?» пройден или пропущен
